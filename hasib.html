@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Hasib Miazi! 🎂</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #2b1055, #7597de, #ff758c);
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+      overflow: hidden;
+      padding: 20px;
+      color: #fff;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Balloons */
+    .balloons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 2.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-120vh) rotate(25deg); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Main Glass Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      max-width: 520px;
+      width: 100%;
+      padding: 40px 32px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.1);
+      animation: popIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75) translateY(30px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .cake {
+      font-size: 72px;
+      margin: 6px 0 12px;
+      display: inline-block;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+      animation: bounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.06); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.3rem;
+      font-weight: 400;
+      color: #ffe66d;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      margin-bottom: 4px;
+    }
+
+    .recipient {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #ffd166, #ff9a9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+    }
+
+    .custom-note {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px dashed rgba(255, 230, 109, 0.7);
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 600;
+      color: #fff3b0;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sender {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 13px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-celebrate {
+      background: linear-gradient(135deg, #ff477e, #ff9a8b);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(255, 71, 126, 0.45);
+    }
+
+    .btn-celebrate:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(255, 71, 126, 0.6);
+    }
+
+    .btn-treat {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-treat:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .treat-reply {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #90be6d;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: none;
+      animation: popIn 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="balloons" id="balloons"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <div class="badge">✨ Special Day ✨</div>
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday</h1>
+    <div class="recipient">Hasib Miazi</div>
+
+    <p class="message">
+      Wishing you a day filled with laughter, love, and unforgettable moments. May this new year bring you endless happiness, good health, and massive success!
+    </p>
+
+    <div class="custom-note">
+      "Mithila k biye ta kor, ar amr treat dis nai—treat dibi kobe? 😄🍔"
+    </div>
+
+    <div class="sender">— Best wishes, Siam</div>
+
+    <div class="btn-group">
+      <button class="btn-celebrate" onclick="celebrate()">🎉 Celebrate & Music</button>
+      <button class="btn-treat" onclick="promiseTreat()">🍕 Treat Dibo!</button>
+    </div>
+
+    <div class="treat-reply" id="treatReply">
+      ✅ Screenshot neya hoye geche! Siam treat-er jonno ready! 😎
+    </div>
+  </div>
+
+  <script>
+    // Floating Balloons Generator
+    const balloonContainer = document.getElementById('balloons');
+    const balloonEmojis = ['🎈', '✨', '🎊', '💖', '🎁'];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.innerText = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      b.style.animationDelay = (Math.random() * 5) + 's';
+      b.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+      balloonContainer.appendChild(b);
+    }
+
+    // Confetti Canvas
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launchConfetti() {
+      const colors = ['#ffe66d', '#ff477e', '#4cc9f0', '#90be6d', '#f72585', '#ffffff'];
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          w: Math.random() * 10 + 5,
+          h: Math.random() * 6 + 4,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.7) * 18,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 12
+        });
+      }
+    }
+
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.angle += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          pieces.splice(index, 1);
+        }
+      });
+      requestAnimationFrame(update);
+    }
+
+    // Built-in Happy Birthday Melody using Web Audio API (No external MP3 needed!)
+    function playBirthdayTune() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioContext();
+      const notes = [
+        { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+        { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 }
+      ];
+      let time = audioCtx.currentTime;
+      notes.forEach(note => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(note.f, time);
+        gain.gain.setValueAtTime(0.15, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + note.d);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + note.d);
+        time += note.d + 0.05;
+      });
+    }
+
+    function celebrate() {
+      launchConfetti();
+      playBirthdayTune();
+    }
+
+    function promiseTreat() {
+      launchConfetti();
+      document.getElementById('treatReply').style.display = 'block';
+    }
+
+    window.onload = () => {
+      launchConfetti();
+      update();
+    };
+  </script>
+</body>
+</html>
